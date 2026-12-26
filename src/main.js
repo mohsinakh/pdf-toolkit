@@ -325,7 +325,7 @@ async function withPdfjs(bytes, fn, password) {
   try {
     return await fn(doc);
   } finally {
-    await doc.destroy();
+    await task.destroy();
   }
 }
 
@@ -559,13 +559,13 @@ async function resizePDF(file, size, margin) {
       const ch = Math.max(1, Math.round(vp.height * scale * 1.5));
       const canvas = document.createElement('canvas');
       canvas.width = cw; canvas.height = ch;
-      await page.render({ canvas, viewport: page.getViewport({ scale: 1.5 }) }).promise;
+      await page.render({ canvas, viewport: page.getViewport({ scale: scale * 1.5 }) }).promise;
       const outCanvas = document.createElement('canvas');
-      outCanvas.width = W; outCanvas.height = H;
+      outCanvas.width = Math.round(W * 1.5); outCanvas.height = Math.round(H * 1.5);
       const ctx = outCanvas.getContext('2d');
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, W, H);
-      ctx.drawImage(canvas, Math.round(m * 1.5), Math.round(m * 1.5), Math.round((W - 2 * m) * 1.5), Math.round((H - 2 * m) * 1.5));
+      ctx.fillRect(0, 0, outCanvas.width, outCanvas.height);
+      ctx.drawImage(canvas, Math.round((outCanvas.width - cw) / 2), Math.round((outCanvas.height - ch) / 2));
       const blob = await new Promise((res) => outCanvas.toBlob(res, 'image/jpeg', 0.9));
       const img = await out.embedJpg(await blob.arrayBuffer());
       const pw = out.addPage([W, H]);
