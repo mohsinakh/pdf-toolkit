@@ -1,76 +1,75 @@
 # PDF Toolkit
 
-A 100% in-browser PDF and image toolkit. Merge, split, compress, protect, convert and edit PDFs — all on your device. No uploads, no signup, no watermarks. Your files never leave your browser.
+A set of 28 PDF and image tools that run in your browser. Merge, split, rotate, watermark, password-protect and convert files **without uploading them anywhere**. There is no sign-up, no watermark on your files and no usage limit.
 
-> **Live:** https://mohsinakh.github.io/pdf-toolkit/
-> **Privacy policy:** https://mohsinakh.github.io/pdf-toolkit/privacy.html
+**[Open PDF Toolkit](https://mohsinakh.github.io/pdf-toolkit/)** · [Privacy policy](https://mohsinakh.github.io/pdf-toolkit/privacy.html)
 
-## Features
+![The PDF Toolkit home page](docs/home.png)
 
-### Organize
-- **Merge PDF** — combine multiple PDFs into one document
-- **Split PDF** — one file per page, or a specific range
-- **Reorder PDF** — reverse pages, or move first/last
-- **Extract Pages** — pull selected pages into a new PDF
-- **Delete Pages** — remove unwanted pages
-- **Insert Blank** — insert blank pages after any page
-- **Duplicate Pages** — duplicate pages or the whole document
+## Tools
 
-### Edit
-- **Rotate PDF** — rotate pages by 90, 180 or 270 degrees
-- **Crop PDF** — trim the edges of every page
-- **Watermark** — stamp text like DRAFT or CONFIDENTIAL on every page
-- **Page Numbers** — print page numbers at the bottom
-- **Flip PDF** — mirror pages horizontally or vertically
-- **Resize Pages** — change page size, add margins
-- **N-up** — print multiple pages per sheet
-- **Edit Metadata** — change title, author, subject and keywords
+| Group | Tools |
+|---|---|
+| **Organize** | Merge, split, reorder, extract pages, delete pages, insert blank pages |
+| **Edit** | Rotate, crop, watermark, page numbers, duplicate pages, flip \*, resize pages \*, several pages per sheet, edit metadata |
+| **Optimize** | Compress \*, remove blank pages, grayscale \*, flatten forms, PDF info |
+| **Convert** | PDF to images \*, images to PDF, text to PDF, extract images \* |
+| **Security** | Add a password, remove a password you know |
+| **Images** | Compress, convert between PNG, JPEG and WebP |
 
-### Optimize
-- **Compress PDF** — reduce file size by re-rendering pages at chosen quality
-- **Remove Blank** — automatically strip empty pages
-- **Grayscale** — make the document black and white
-- **Flatten Form** — make fillable forms read-only
-- **PDF Info** — page count, file size and document metadata
+\* Not working at the moment. See [known issues](#known-issues).
 
-### Convert
-- **PDF to Images** — convert each page to JPG or PNG
-- **Images to PDF** — turn JPG/PNG images into a single PDF
-- **TXT to PDF** — turn plain text into a PDF
-- **Extract Images** — pull all embedded images out of a PDF
+## Known issues
 
-### Security
-- **Protect PDF** — encrypt with a password and set permissions
-- **Unlock PDF** — remove a password (enter it in the tool)
+Tested on a fresh build in Chrome in December 2026: 22 of the 28 tools work.
 
-### Image Tools
-- **Compress Image** — shrink image file sizes offline
-- **Convert Image** — convert between PNG, JPEG and WebP formats
+- **Compress, grayscale, flip, resize and PDF to images** stop with `destroy is not a function`. The function that opens the PDF (`withPdfjs` in `src/main.js`) closes it with a call that the installed pdf.js version no longer has.
+- **Extract images** always reports that no images were found.
 
-Everything runs locally in your browser, so it is fast, private, and free forever.
+Four of those tools (compress, grayscale, flip and resize) also redraw each page as a picture, so text in their output cannot be selected or searched.
 
-## Tech stack
+## Privacy
 
-- [Vite](https://vitejs.dev/) — build tool
-- [pdf-lib](https://github.com/Hopding/pdf-lib) — PDF manipulation
-- [@cantoo/pdf-lib](https://github.com/Cantoo-Inc/pdf-lib) — PDF encryption (protect/unlock)
-- [pdf.js](https://mozilla.github.io/pdf.js/) — PDF page rendering (compress, flip, grayscale, resize, PDF-to-images)
-- [jszip](https://github.com/Stuk/jszip) — ZIP creation for multi-file downloads
-- [browser-image-compression](https://www.npmjs.com/package/browser-image-compression) — image handling
-- Pure vanilla JavaScript — no framework
+Your files are read and processed by JavaScript on your own device, and there is no server to send them to. The page itself does contact other services:
 
-## Getting started
+- **Google Analytics** counts visits.
+- **Google Fonts** supplies the typeface.
+- **jsDelivr** supplies a script when you use Compress Image. Your image is not sent.
+
+You can check this in your browser's network tab while you use a tool.
+
+## Run it locally
+
+You need Node.js 20.19 or later.
 
 ```bash
+git clone https://github.com/mohsinakh/pdf-toolkit.git
+cd pdf-toolkit
 npm install
-npm run dev      # local dev server
-npm run build    # production build -> dist/
+npm run dev        # local server
+npm run build      # production build in dist/
 ```
 
-## Deployment
+Every push to `main` is built and published to GitHub Pages by [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
 
-The app auto-deploys to GitHub Pages via the GitHub Actions workflow in `.github/workflows/deploy.yml` on push to `main`.
+## How it is built
 
-## License
+Plain JavaScript and [Vite](https://vite.dev), with no framework.
 
-Open source and free to use. See the repository for details.
+| Library | Used for |
+|---|---|
+| [pdf-lib](https://github.com/Hopding/pdf-lib) | Building and editing PDFs |
+| [@cantoo/pdf-lib](https://github.com/cantoo-scribe/pdf-lib) | Adding and removing passwords |
+| [pdf.js](https://mozilla.github.io/pdf.js/) | Drawing pages, for the tools that turn them into images |
+| [JSZip](https://stuk.github.io/jszip/) | Downloading several files as one ZIP |
+| [browser-image-compression](https://www.npmjs.com/package/browser-image-compression) | Compressing images |
+
+Almost everything is in [`src/main.js`](src/main.js). To add a tool:
+
+1. Describe it in the `TOOLS` list: group, icon, title, instructions and accepted file type.
+2. Add its options to `buildControls`, if it has any.
+3. Write the function that does the work, and call it from `runTool`.
+
+---
+
+[Mohsin Abbas](https://github.com/mohsinakh) · [Portfolio](https://mohsinkhan.online) · [LinkedIn](https://www.linkedin.com/in/mohsin-abbas-7252b126b)
