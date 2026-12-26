@@ -11,9 +11,9 @@ A set of 28 PDF and image tools that run in your browser. Merge, split, rotate, 
 | Group | Tools |
 |---|---|
 | **Organize** | Merge, split, reorder, extract pages, delete pages, insert blank pages |
-| **Edit** | Rotate, crop, watermark, page numbers, duplicate pages, flip \*, resize pages \*, several pages per sheet, edit metadata |
-| **Optimize** | Compress \*, remove blank pages, grayscale \*, flatten forms, PDF info |
-| **Convert** | PDF to images \*, images to PDF, text to PDF, extract images \* |
+| **Edit** | Rotate, crop, watermark, page numbers, duplicate pages, flip, resize pages, several pages per sheet, edit metadata |
+| **Optimize** | Compress, remove blank pages, grayscale, flatten forms, PDF info |
+| **Convert** | PDF to images, images to PDF, text to PDF, extract images \* |
 | **Security** | Add a password, remove a password you know |
 | **Images** | Compress, convert between PNG, JPEG and WebP |
 
@@ -21,12 +21,8 @@ A set of 28 PDF and image tools that run in your browser. Merge, split, rotate, 
 
 ## Known issues
 
-Tested on a fresh build in Chrome in December 2026: 22 of the 28 tools work.
-
-- **Compress, grayscale, flip, resize and PDF to images** stop with `destroy is not a function`. The function that opens the PDF (`withPdfjs` in `src/main.js`) closes it with a call that the installed pdf.js version no longer has.
 - **Extract images** always reports that no images were found.
-
-Four of those tools (compress, grayscale, flip and resize) also redraw each page as a picture, so text in their output cannot be selected or searched.
+- **Compress, grayscale, flip and resize** redraw each page as a picture, so text in their output cannot be selected or searched.
 
 ## Privacy
 
